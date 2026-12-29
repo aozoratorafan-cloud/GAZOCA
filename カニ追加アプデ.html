@@ -1,0 +1,78 @@
+[
+  {
+    "id": "ext_draft1_scizor",
+    "name": "ドラ1ハッサム",
+    "type": "goroku",
+    "cost": 7,
+    "motif": "語録",
+    "effect": "自分フィールドの「モ」の字一体を対象にして発動できる。対象のAとDを200アップさせる（永続・セットした次のターンから使用可能）。",
+    "flavor": "抹茶が単独指名したハッサムを弄る語録。ハッサムは活躍しなかった。",
+    "accent": "#1d4ed8",
+    "image": "draft1_scizor.png",
+    "effectSpec": {
+      "trigger": "set_next_turn",
+      "kind": "target_stat_up",
+      "targetSide": "self",
+      "targetType": "mo",
+      "addA": 200,
+      "addD": 200,
+      "duration": "permanent"
+    }
+  },
+  {
+    "id": "ext_takaashigani",
+    "name": "タカアシガニ",
+    "type": "mo",
+    "cost": 7,
+    "a": 400,
+    "d": 400,
+    "motif": "「モ」の字",
+    "effect": "このカードは相手フィールドに「モ」の字が居ても直接攻撃できる。",
+    "flavor": "日本近海や台湾近海の深海に生息する、現生の節足動物で世界最大のカニ",
+    "accent": "#1d4ed8",
+    "image": "takaashigani.png",
+    "effectSpec": {
+      "kind": "direct_attack_ignore_blockers"
+    }
+  },
+  {
+    "id": "ext_tasmania_king_crab",
+    "name": "タスマニアオオガニ",
+    "type": "mo",
+    "cost": 6,
+    "a": 300,
+    "d": 600,
+    "motif": "「モ」の字",
+    "effect": "この効果は1ターンに1度使える。このカードのAよりも低いAを持つ「モ」の字を全て破壊する。",
+    "flavor": "タスマニア島周辺（水深約30〜500m）に生息する超大型のカニ",
+    "accent": "#1d4ed8",
+    "image": "tasmania_king_crab.png",
+    "effectSpec": {
+      "kind": "destroy_lower_atk_mo",
+      "oncePerTurn": true,
+      "targetSide": "both",
+      "compareCurrentAtk": true,
+      "excludeSelf": true
+    }
+  },
+  {
+    "id": "ext_hakko_maru",
+    "name": "カニ工船“博光丸”",
+    "type": "mo",
+    "cost": 8,
+    "a": 100,
+    "d": 100,
+    "motif": "「モ」の字",
+    "effect": "このカードのAとDは自分・相手フィールドの「カニ」「ガニ」と名のつくカードの数×200アップする",
+    "flavor": "静岡県袋井市の遠州福田港を拠点に、乗合・仕立てで出船している遊漁船",
+    "accent": "#1d4ed8",
+    "image": "hakko_maru.png",
+    "effectSpec": {
+      "kind": "dynamic_crab_count_buff",
+      "nameKeywords": ["カニ", "ガニ"],
+      "perCountA": 200,
+      "perCountD": 200,
+      "includeSelf": true
+    }
+  }
+]
