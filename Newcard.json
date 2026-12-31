@@ -1,0 +1,243 @@
+{
+  "packVersion": "1.0.0",
+  "cards": [
+    {
+      "id": "mo_inm_ronin",
+      "name": "インム浪人生",
+      "category": "mo_no_ji",
+      "badge": "mo",
+      "cost": 2,
+      "attack": 720,
+      "defense": 400,
+      "tags": ["mo_no_ji"],
+      "summonCondition": {
+        "type": "release_from_field",
+        "filter": { "category": "mo_no_ji" },
+        "count": 2,
+        "bypassedBySpecialSummon": true
+      },
+      "effects": []
+    },
+    {
+      "id": "mo_gazosar_boron",
+      "name": "“ガゾサーメンバー”ぼーろん",
+      "category": "mo_no_ji",
+      "badge": "mo",
+      "cost": 7,
+      "attack": 720,
+      "defense": 675,
+      "tags": ["mo_no_ji", "gazosar_member"],
+      "effects": [
+        {
+          "trigger": "on_normal_summon",
+          "oncePerTurn": false,
+          "action": "special_summon_from_zones",
+          "zones": ["hand", "deck"],
+          "filter": { "nameIncludes": "あおぞら" },
+          "count": 1,
+          "shuffleDeckIfUsed": true
+        }
+      ]
+    },
+    {
+      "id": "mo_gazosar_aozora",
+      "name": "“ガゾサーメンバー”あおぞら",
+      "category": "mo_no_ji",
+      "badge": "mo",
+      "cost": 9,
+      "attack": 900,
+      "defense": 800,
+      "tags": ["mo_no_ji", "gazosar_member"],
+      "effects": [
+        {
+          "trigger": "ignition",
+          "oncePerTurn": true,
+          "scope": "self",
+          "action": "extra_normal_summon_from_hand",
+          "filter": {
+            "category": "mo_no_ji",
+            "nameIncludes": "“ガゾサーメンバー”"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aru_gazozozo",
+      "name": "ガゾニキあるある 笑い方が『ガゾゾゾォ』",
+      "category": "aruaru",
+      "badge": "a",
+      "cost": 3,
+      "tags": ["aruaru", "gazoniki"],
+      "effects": [
+        {
+          "trigger": "on_activate",
+          "steps": [
+            { "action": "discard_from_hand", "target": "self", "count": 1 },
+            { "action": "draw_cards", "target": "self", "count": 2 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mo_gazosar_taniki",
+      "name": "“ガゾサーメンバー”タニキ",
+      "category": "mo_no_ji",
+      "badge": "mo",
+      "cost": 2,
+      "attack": 200,
+      "defense": 100,
+      "tags": ["mo_no_ji", "gazosar_member"],
+      "continuousModifiers": [
+        {
+          "type": "summon_cost_delta",
+          "source": "hand",
+          "filter": {
+            "category": "mo_no_ji",
+            "nameIncludes": "“ガゾサーメンバー”"
+          },
+          "delta": -1,
+          "minCost": 1,
+          "stackable": true
+        }
+      ],
+      "effects": []
+    },
+    {
+      "id": "mo_shigure_gazoniki",
+      "name": "しぐれガゾニキ",
+      "category": "mo_no_ji",
+      "badge": "mo",
+      "cost": 3,
+      "attack": 300,
+      "defense": 300,
+      "tags": ["mo_no_ji", "gazoniki"],
+      "effects": []
+    },
+    {
+      "id": "aru_anal_blackhole",
+      "name": "アナルがブラックホール",
+      "category": "aruaru",
+      "badge": "a",
+      "cost": 4,
+      "tags": ["aruaru"],
+      "effects": [
+        {
+          "trigger": "on_activate",
+          "steps": [
+            { "action": "destroy_all_field_cards", "target": "both" },
+            { "action": "draw_cards", "target": "opponent", "count": 1 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mo_gazoniki_hakase",
+      "name": "ガゾニキ博士",
+      "category": "mo_no_ji",
+      "badge": "mo",
+      "cost": 5,
+      "attack": 300,
+      "defense": 400,
+      "tags": ["mo_no_ji", "gazoniki"],
+      "effects": [
+        {
+          "trigger": "ignition",
+          "oncePerTurn": true,
+          "scope": "self",
+          "action": "search_deck_to_hand",
+          "filter": { "nameIncludes": "ガゾニキ" },
+          "count": 1,
+          "shuffleDeck": true
+        }
+      ]
+    },
+    {
+      "id": "mo_hairyo_gazoniki",
+      "name": "配慮ガゾニキ",
+      "category": "mo_no_ji",
+      "badge": "mo",
+      "cost": 4,
+      "attack": 100,
+      "defense": 200,
+      "tags": ["mo_no_ji", "gazoniki"],
+      "effects": [
+        {
+          "trigger": "ignition",
+          "action": "target_destroy_with_self",
+          "targetFilter": { "owner": "opponent", "zone": "field" },
+          "targetCount": 1,
+          "destroySelf": true
+        }
+      ]
+    },
+    {
+      "id": "go_nanimo_omoshirokunai",
+      "name": "なにもおもしろくない",
+      "category": "goroku",
+      "badge": "go",
+      "cost": 4,
+      "tags": ["goroku"],
+      "effects": [
+        {
+          "trigger": "on_opponent_attack_declare",
+          "action": "heal_life",
+          "target": "self",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "mo_aozora_and_boron",
+      "name": "あおぞら＆ぼーろん",
+      "category": "mo_no_ji",
+      "badge": "mo",
+      "cost": 10,
+      "attack": 1200,
+      "defense": 800,
+      "tags": ["mo_no_ji"],
+      "effects": [
+        {
+          "trigger": "ignition",
+          "oncePerTurn": true,
+          "scope": "self",
+          "action": "search_deck_to_hand",
+          "filter": { "category": "aruaru" },
+          "count": 1,
+          "shuffleDeck": true
+        }
+      ]
+    },
+    {
+      "id": "mo_keijin_yaro",
+      "name": "鶏塵野郎",
+      "category": "mo_no_ji",
+      "badge": "mo",
+      "cost": 2,
+      "attack": 200,
+      "defense": 200,
+      "tags": ["mo_no_ji"],
+      "effects": []
+    },
+    {
+      "id": "go_youkoso",
+      "name": "ようこそ",
+      "category": "goroku",
+      "badge": "go",
+      "cost": 4,
+      "tags": ["goroku"],
+      "effects": [
+        {
+          "trigger": "on_activate",
+          "action": "special_summon_from_deck",
+          "filter": {
+            "category": "mo_no_ji",
+            "maxBaseCost": 3
+          },
+          "ignoreSummonCondition": true,
+          "count": 1,
+          "shuffleDeck": true
+        }
+      ]
+    }
+  ]
+}
